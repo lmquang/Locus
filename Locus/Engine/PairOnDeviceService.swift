@@ -194,6 +194,14 @@ final class PairOnDeviceService: ObservableObject {
 
         let err: UnsafeMutablePointer<IdeviceFfiError>? = name.withCString { namePtr in
             model.withCString { modelPtr in
+                #if LOCUS_NETBIRD_RELAY
+                pairable_host_accept(
+                    namePtr, modelPtr, 0,
+                    pinDisplayTrampoline,
+                    Unmanaged.passUnretained(box).toOpaque(),
+                    nil, &altIRK, nil, &outFile
+                )
+                #else
                 pairable_host_accept(
                     namePtr,
                     modelPtr,
@@ -207,6 +215,7 @@ final class PairOnDeviceService: ObservableObject {
                     &altIRK,
                     &outFile
                 )
+                #endif
             }
         }
 

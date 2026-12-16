@@ -8,3 +8,7 @@ Vendor/idevice-build/
 outputs/
 *.ipa
 Payload/
+Vendor/EMProxy/
+LocusWireGuard.xcodeproj/
+__pycache__/
+*.pyc

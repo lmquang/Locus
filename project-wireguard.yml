@@ -1,0 +1,17 @@
+# Opt-in local experiment. The linked em_proxy dependency is AGPLv3.
+include: project.yml
+name: LocusWireGuard
+targets:
+  Locus:
+    settings:
+      base:
+        SWIFT_INCLUDE_PATHS:
+          - "$(inherited)"
+          - "$(PROJECT_DIR)/Vendor/idevice"
+          - "$(PROJECT_DIR)/Vendor/EMProxy/include"
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "$(PROJECT_DIR)/Vendor/EMProxy/libem_proxy.a"
+        OTHER_LDFLAGS[sdk=iphoneos*]:
+          - "$(inherited)"
+          - "$(PROJECT_DIR)/Vendor/EMProxy/libem_proxy.a"

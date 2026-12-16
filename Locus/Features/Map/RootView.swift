@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import NetworkExtension
 
 struct RootView: View {
@@ -30,6 +31,11 @@ struct RootView: View {
             get: { session.lastError != nil },
             set: { if !$0 { session.lastError = nil } }
         )) {
+            Button("Copy") {
+                if let message = session.lastError {
+                    UIPasteboard.general.string = message
+                }
+            }
             Button("OK", role: .cancel) { session.lastError = nil }
         } message: {
             Text(session.lastError ?? "")
